@@ -16,8 +16,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/life" },
-  openGraph: { title, description, url: "/life", siteName: "vournal", type: "website", images: ["/life/dashboard.jpg"] },
-  twitter: { card: "summary_large_image", title, description, images: ["/life/dashboard.jpg"] },
+  openGraph: { title, description, url: "/life", siteName: "vournal", type: "website", images: ["/life/dashboard-2026-12.jpg"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/life/dashboard-2026-12.jpg"] },
 };
 
 /**
@@ -80,7 +80,7 @@ function Hero() {
         </a>
       </p>
       <div className="mt-9 w-full max-w-[1160px]">
-        <BrowserShot src="/life/dashboard.jpg" alt="The vournal life dashboard: today, up next, and your plan, money and life" preload />
+        <BrowserShot src="/life/dashboard-2026-12.jpg" alt="The vournal life dashboard: today, up next, and your plan, money and life" preload />
       </div>
     </section>
   );

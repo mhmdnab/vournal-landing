@@ -69,7 +69,7 @@ export default function PricingPage() {
 
             <section aria-labelledby="plus-h" className="border-accent bg-card flex flex-col gap-5 rounded-[28px] border-2 p-8 shadow-[0_34px_70px_-32px_rgba(60,52,40,0.26)] sm:p-9">
               <div className="flex flex-col gap-1.5">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                   <h2 id="plus-h" className="font-serif text-[30px] font-normal">
                     vournal Plus
                   </h2>
