@@ -22,6 +22,16 @@
      Used sparingly for "now" affordances (today, a checked task). */
   --accent: #5e8c6a;
 
+  /* The rest of the vournal design system's palette (redesign 2026-12): the green for small text and
+     buttons (5.9:1 on paper; the accent above is for large type and marks only), soft green fills, the
+     second paper for alternating bands, cards, and the green that sits on ink. */
+  --accent-deep: #3f6a4c;
+  --accent-tint: #e3ece4;
+  --paper-2: #f3f0e8;
+  --card: #fffefa;
+  --mint: #9cc4a6;
+  --night-2: #c9c1b2;
+
   /* Muted 1–5 mood scale. Mirrors src/lib/mood.ts — keep the two in step. */
   --mood-1: #b5553c;
   --mood-2: #c08a5a;
@@ -38,6 +48,12 @@
   --color-faint: var(--faint);
   --color-hairline: var(--hairline);
   --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-tint: var(--accent-tint);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-mint: var(--mint);
+  --color-night-2: var(--night-2);
 
   --color-mood-1: var(--mood-1);
   --color-mood-2: var(--mood-2);

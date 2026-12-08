@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { DownloadButton } from "@/components/DownloadButton";
 import { BrowserShot } from "@/components/BrowserShot";
 import { FaqItem } from "@/components/FaqItem";
+import { Phone } from "@/components/Phone";
 import { WEB_APP_URL, WEB_SIGNUP_URL } from "@/lib/site";
 
 const title = "vournal life — your whole life on the big screen";
@@ -20,10 +21,10 @@ export const metadata: Metadata = {
 };
 
 /**
- * The web dashboard's page: what vournal life is, real screenshots, how it works with the
- * app, and how to get it. Same quiet direction as the landing page.
+ * The web dashboard's page (redesign 2026-12, canvas https://claude.ai/artifact/Pptyhxujs118hFZ77vpSiW):
+ * what vournal life is, what it lays out, how it works with the app, and how to get it.
  */
-export default function OsPage() {
+export default function LifePage() {
   return (
     <>
       <SiteHeader />
@@ -39,21 +40,16 @@ export default function OsPage() {
   );
 }
 
-function OpenButton({ className = "" }: { className?: string }) {
+const wrap = "mx-auto w-full max-w-[1160px] px-5 sm:px-10";
+const h2 = "font-serif text-[34px] leading-[1.1] font-normal sm:text-[44px]";
+
+function OpenButton() {
   return (
     <a
       href={WEB_SIGNUP_URL}
-      className={`bg-accent text-paper inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-colors hover:bg-[#527d5d] ${className}`}
+      className="bg-accent-deep text-paper inline-flex h-[52px] items-center justify-center rounded-full px-[26px] text-[15.5px] font-medium transition-colors hover:bg-[#355a40]"
     >
-      Get started <span aria-hidden>→</span>
-    </a>
-  );
-}
-
-function SignInLink() {
-  return (
-    <a href={WEB_APP_URL} className="text-secondary hover:text-ink text-sm underline underline-offset-4 transition-colors">
-      Already have an account? Sign in
+      Get started <span aria-hidden>&nbsp;→</span>
     </a>
   );
 }
@@ -62,32 +58,29 @@ function SignInLink() {
 
 function Hero() {
   return (
-    <section className="mx-auto w-full max-w-5xl px-6 pt-10 pb-16 md:pt-16">
-      <div className="mx-auto max-w-2xl text-center">
-        <p className="text-muted text-xs tracking-[0.14em] uppercase">vournal life · on the web</p>
-        <h1 className="font-serif text-ink mt-5 text-[2.5rem] leading-[1.08] tracking-tight sm:text-6xl">
-          Your whole life, on the big screen.
-        </h1>
-        <p className="text-secondary mx-auto mt-6 max-w-xl text-[17px] leading-relaxed">
-          Speak in the app; plan on the web. vournal life lays your day, tasks,
-          projects, calendar, money and habits out on one calm dashboard — and
-          keeps it all in sync with your phone.
-        </p>
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <OpenButton />
-          <DownloadButton variant="outline" />
-        </div>
-        <p className="text-muted mt-4 text-xs">Part of vournal Plus · works in any modern browser</p>
-        <p className="mt-3">
-          <SignInLink />
-        </p>
+    <section aria-labelledby="life-hero" className="flex flex-col items-center gap-[22px] px-5 pt-10 text-center sm:px-10 sm:pt-16">
+      <p className="text-secondary text-xs font-medium tracking-[0.16em] uppercase">vournal life · on the web</p>
+      <h1 id="life-hero" className="font-serif text-[42px] leading-[1.05] font-normal tracking-[-0.015em] sm:text-[64px]">
+        Your whole life,
+        <br />
+        <span className="text-accent italic">on the big screen.</span>
+      </h1>
+      <p className="text-secondary max-w-[600px] text-base leading-relaxed sm:text-lg">
+        Speak in the app; plan on the web. vournal life lays out your day, tasks, projects, calendar, money and habits on one calm dashboard, in sync with
+        your phone.
+      </p>
+      <div className="mt-1.5 flex flex-wrap justify-center gap-3">
+        <OpenButton />
+        <DownloadButton variant="outline" className="h-[52px]" />
       </div>
-      <div className="mx-auto mt-14 max-w-5xl">
-        <BrowserShot
-          src="/life/dashboard.jpg"
-          alt="The vournal life home screen: the time and date, today's tasks, events and habits, what you can spend today, and your top 3 priorities"
-          priority
-        />
+      <p className="text-secondary text-[13.5px]">
+        Part of vournal Plus · works in any modern browser ·{" "}
+        <a href={WEB_APP_URL} className="text-accent-deep font-medium underline-offset-4 hover:underline">
+          Sign in
+        </a>
+      </p>
+      <div className="mt-9 w-full max-w-[1160px]">
+        <BrowserShot src="/life/dashboard.jpg" alt="The vournal life dashboard: today, up next, and your plan, money and life" preload />
       </div>
     </section>
   );
@@ -95,97 +88,81 @@ function Hero() {
 
 /* ------------------------------------------------------------ Features ---- */
 
+const FEATURES = [
+  { label: "Today", title: "Your day at a glance", body: "What’s next, what’s left, what you can spend, and how much of today is done." },
+  {
+    label: "Tasks & projects",
+    title: "Everything to do, in order",
+    body: "Today, tomorrow and later, with priorities and repeats. Big plans broken into projects.",
+  },
+  {
+    label: "Calendar",
+    title: "One calendar for everything dated",
+    body: "Events, task due times, reminders and bills on the same day, week, month or year.",
+  },
+  {
+    label: "Money",
+    title: "Know what you can spend today",
+    body: "Accounts, budgets, bills and debts in one place, and a spending plan that tells you each day what’s safe to spend.",
+  },
+  { label: "Habits & goals", title: "Streaks and the pace you need", body: "Daily habits with streaks, and goals that tell you what to save or do each month." },
+];
+
 function Features() {
-  const items = [
-    {
-      kicker: "Tasks",
-      title: "Everything to do, in order.",
-      body: "Today, tomorrow and later, with priorities, projects and repeats. Star your top 3 for the day, switch to a board, and tick things off as you go.",
-      src: "/life/tasks.jpg",
-      alt: "The Tasks page: today's and tomorrow's tasks with priorities and their projects",
-    },
-    {
-      kicker: "Calendar",
-      title: "One calendar for everything dated.",
-      body: "Events, task due times, reminders and bills on the same day, week, month or year — so you see where your time actually goes.",
-      src: "/life/calendar.jpg",
-      alt: "The Calendar in month view with meetings, lunch, the gym and tasks across the week",
-    },
-    {
-      kicker: "Money",
-      title: "Know what you can spend today.",
-      body: "Your accounts, transactions, budgets, bills and debts in one place. The spending plan starts from the money you actually have and tells you, every day, what's safe to spend.",
-      src: "/life/finance.jpg",
-      alt: "The Money page: total balance, the spending plan with what's left to spend today, and the salary coming up",
-    },
-    {
-      kicker: "Projects",
-      title: "Big plans, broken down.",
-      body: "Each project keeps its tasks, notes, files, events and spending together, with progress and the next deadline at a glance.",
-      src: "/life/project.jpg",
-      alt: "A project page: 25% complete, its tasks for today and this week, and the next deadline",
-    },
-  ];
   return (
-    <section className="border-hairline border-t">
-      <div className="mx-auto w-full max-w-5xl space-y-24 px-6 py-20">
-        {items.map((it, i) => (
-          <div
-            key={it.kicker}
-            className={`grid grid-cols-1 items-center gap-10 ${i % 2 ? "md:grid-cols-[1.25fr_0.75fr]" : "md:grid-cols-[0.75fr_1.25fr]"}`}
-          >
-            <div className={i % 2 ? "md:order-2" : ""}>
-              <p className="text-muted text-xs tracking-[0.14em] uppercase">{it.kicker}</p>
-              <h2 className="font-serif text-ink mt-4 text-3xl tracking-tight">{it.title}</h2>
-              <p className="text-secondary mt-4 text-[15px] leading-relaxed">{it.body}</p>
-            </div>
-            <div className={i % 2 ? "md:order-1" : ""}>
-              <BrowserShot src={it.src} alt={it.alt} />
-            </div>
+    <section aria-labelledby="life-what" className={`${wrap} flex flex-col gap-11 py-20 lg:py-28`}>
+      <h2 id="life-what" className={h2}>
+        Everything you said,
+        <br />
+        <span className="text-accent italic">laid out to act on.</span>
+      </h2>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {FEATURES.map((f) => (
+          <div key={f.label} className="border-hairline bg-card flex flex-col gap-2.5 rounded-3xl border-[1.5px] p-7">
+            <p className="text-secondary text-[11px] font-medium tracking-[0.14em] uppercase">{f.label}</p>
+            <h3 className="font-serif text-2xl font-normal">{f.title}</h3>
+            <p className="text-secondary text-[15px] leading-relaxed">{f.body}</p>
           </div>
         ))}
-        <div className="border-hairline grid grid-cols-1 gap-x-12 gap-y-8 border-t pt-16 sm:grid-cols-3">
-          {[
-            ["Habits & goals", "Daily habits with streaks, and goals with milestones — what to save each month, how far you've come."],
-            ["Notes & files", "Markdown notes linked to projects and people, and files kept with the things they belong to."],
-            ["An assistant that acts", "Ask in plain words — add, reschedule, log a coffee — and it does it, with a card to approve and Undo."],
-          ].map(([t, b]) => (
-            <div key={t}>
-              <h3 className="font-serif text-ink text-xl">{t}</h3>
-              <p className="text-secondary mt-2 text-[15px] leading-relaxed">{b}</p>
-            </div>
-          ))}
+        <div className="bg-ink text-paper flex flex-col gap-2.5 rounded-3xl p-7">
+          <p className="text-mint text-[11px] font-medium tracking-[0.14em] uppercase">Assistant</p>
+          <h3 className="font-serif text-2xl font-normal">Ask in plain words</h3>
+          <p className="text-night-2 text-[15px] leading-relaxed">“Add a coffee”, “move my dentist to Friday”. It does it, with a card to approve and Undo.</p>
         </div>
       </div>
     </section>
   );
 }
 
-/* ---------------------------------------------------------- WithTheApp ---- */
+/* --------------------------------------------------------- WithTheApp ---- */
 
 function WithTheApp() {
   const steps = [
-    { n: "1", title: "Speak in the app", body: "Talk once a day on your iPhone, the way you talk — English, Arabic, Lebanese dialect, mixed." },
-    { n: "2", title: "It lands on the web", body: "The to-dos and plans from what you said show up in vournal life, ready to sort, schedule and finish." },
-    { n: "3", title: "Plan at your desk", body: "Rearrange your week, check your money, move projects forward. Your phone sees every change." },
+    { title: "Speak in the app", body: "Talk once a day on your iPhone, the way you talk — English, Arabic, Lebanese dialect, mixed." },
+    { title: "It lands on the web", body: "The to-dos and plans from what you said show up in vournal life, ready to sort, schedule and finish." },
+    { title: "Plan at your desk", body: "Rearrange your week, check your money, move projects forward. Your phone sees every change." },
   ];
   return (
-    <section className="border-hairline border-t bg-[#f3f0e8]">
-      <div className="mx-auto w-full max-w-5xl px-6 py-20">
-        <h2 className="font-serif text-ink text-3xl tracking-tight">Made to work with the app.</h2>
-        <p className="text-secondary mt-3 max-w-lg text-[15px]">
-          One vournal account, two places to use it. Nothing to import, nothing to keep in sync by hand.
-        </p>
-        <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-3">
-          {steps.map((s) => (
-            <div key={s.n}>
-              <span className="border-hairline text-secondary flex h-9 w-9 items-center justify-center rounded-full border bg-white font-serif text-lg">
-                {s.n}
-              </span>
-              <h3 className="font-serif text-ink mt-4 text-xl">{s.title}</h3>
-              <p className="text-secondary mt-2 text-[15px] leading-relaxed">{s.body}</p>
-            </div>
-          ))}
+    <section aria-labelledby="life-sync" className="bg-paper-2 py-20 lg:py-24">
+      <div className={`${wrap} flex flex-col items-center gap-14 lg:flex-row lg:gap-[72px]`}>
+        <Phone name="recording" width={240} />
+        <div className="flex flex-col gap-[22px] lg:flex-1">
+          <h2 id="life-sync" className={h2}>
+            Made to work
+            <br />
+            <span className="text-accent italic">with the app.</span>
+          </h2>
+          <ol className="flex flex-col gap-5">
+            {steps.map((s, i) => (
+              <li key={s.title} className="flex gap-[18px]">
+                <span className="font-serif text-accent w-5 text-[22px]">{i + 1}</span>
+                <span className="flex flex-col gap-1">
+                  <strong className="text-base font-semibold">{s.title}</strong>
+                  <span className="text-secondary text-[15px] leading-relaxed">{s.body}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
@@ -214,39 +191,39 @@ function Faq() {
     },
   ];
   return (
-    <section className="border-hairline border-t">
-      <div className="mx-auto w-full max-w-3xl px-6 py-20">
-        <h2 className="font-serif text-ink text-3xl tracking-tight">Questions</h2>
-        <div className="mt-10 divide-y divide-[color:var(--hairline)]">
-          {qs.map((item) => (
-            <FaqItem key={item.q} q={item.q} a={item.a} />
-          ))}
-        </div>
-        <p className="text-muted mt-8 text-sm">
-          More about the app on the{" "}
-          <Link href="/" className="text-secondary hover:text-ink underline underline-offset-4 transition-colors">
-            home page
-          </Link>
-          .
-        </p>
+    <section aria-labelledby="life-faq" className="mx-auto w-full max-w-[820px] px-5 py-20 sm:px-10 lg:py-24">
+      <h2 id="life-faq" className="font-serif mb-7 text-[34px] font-normal sm:text-[40px]">
+        Questions
+      </h2>
+      <div className="divide-hairline divide-y-[1.5px] border-hairline border-b-[1.5px]">
+        {qs.map((item) => (
+          <FaqItem key={item.q} q={item.q} a={item.a} />
+        ))}
       </div>
+      <p className="text-secondary mt-8 text-sm">
+        More about the app on the{" "}
+        <Link href="/" className="text-accent-deep underline underline-offset-4">
+          home page
+        </Link>
+        .
+      </p>
     </section>
   );
 }
 
-/* ---------------------------------------------------------- BottomCta ---- */
+/* ----------------------------------------------------------- BottomCta ---- */
 
 function BottomCta() {
   return (
-    <section className="border-hairline border-t">
-      <div className="mx-auto w-full max-w-5xl px-6 py-24 text-center">
-        <h2 className="font-serif text-ink mx-auto max-w-xl text-4xl leading-tight tracking-tight">
-          Say it on your phone. Run it from your desk.
-        </h2>
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <OpenButton />
-          <DownloadButton variant="outline" />
-        </div>
+    <section aria-labelledby="life-end" className="flex flex-col items-center gap-[22px] px-5 pt-6 pb-24 text-center sm:pb-[120px]">
+      <h2 id="life-end" className="font-serif text-[38px] leading-[1.08] font-normal sm:text-[52px]">
+        Say it on your phone.
+        <br />
+        <span className="text-accent italic">Run it from your desk.</span>
+      </h2>
+      <div className="flex flex-wrap justify-center gap-3">
+        <OpenButton />
+        <DownloadButton variant="outline" className="h-[52px]" />
       </div>
     </section>
   );

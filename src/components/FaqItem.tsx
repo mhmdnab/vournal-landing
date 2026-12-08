@@ -16,11 +16,11 @@ export function FaqItem({ q, a }: { q: string; a: string }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="text-ink flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left text-[16px]"
+        className="text-ink flex w-full cursor-pointer items-center justify-between gap-4 py-[22px] text-left text-[17px] font-medium"
       >
         {q}
         <span
-          className={`text-faint shrink-0 text-xl leading-none transition-transform duration-300 ease-out ${
+          className={`text-secondary shrink-0 text-[22px] leading-none transition-transform duration-300 ease-out ${
             open ? "rotate-45" : ""
           }`}
           aria-hidden
@@ -34,7 +34,7 @@ export function FaqItem({ q, a }: { q: string; a: string }) {
         }`}
       >
         <div className="overflow-hidden">
-          <p className="text-secondary pb-5 text-[15px] leading-relaxed">{a}</p>
+          <p className="text-secondary pb-[22px] text-[15.5px] leading-relaxed">{a}</p>
         </div>
       </div>
     </div>
