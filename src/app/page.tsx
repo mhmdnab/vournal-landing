@@ -297,11 +297,11 @@ function Faq() {
     },
     {
       q: "How much does it cost?",
-      a: "vournal is free. vournal Plus is $9.99 a month, with the first month free for new subscribers: 150 entries a month, recordings up to 5 minutes, AI that acts on what you say, and vournal life on the web. Subscribe in the iPhone app or at life.vournal.app; cancel any time. See Pricing for the details.",
+      a: "vournal is free. vournal Plus is $9.99 a month, with the first month free for new subscribers: 150 entries a month, recordings up to 5 minutes, AI that acts on what you say, and vournal life on the web. Subscribe in the iPhone app (subscribing on the web opens soon); Plus then works on vournal life too, and you can cancel any time. See Pricing for the details.",
     },
     {
       q: "Is there an Android or web version?",
-      a: "The app is on iPhone. On the web there’s vournal life: your tasks, calendar, projects, money and habits on a big screen, with the same account. It’s part of vournal Plus.",
+      a: "The app is on iPhone. On the web there’s vournal life: your tasks, calendar, projects, money and habits on a big screen, with the same account. It’s part of vournal Plus, which you get in the iPhone app for now; subscribing on the web opens soon.",
     },
   ];
   return (

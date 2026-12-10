@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { DownloadButton } from "@/components/DownloadButton";
 import { BrowserShot } from "@/components/BrowserShot";
 import { FaqItem } from "@/components/FaqItem";
 import { Phone } from "@/components/Phone";
-import { WEB_APP_URL, WEB_SIGNUP_URL } from "@/lib/site";
+import { APP_STORE_URL, WEB_APP_URL } from "@/lib/site";
 
 const title = "vournal life — your whole life on the big screen";
 const description =
@@ -32,6 +31,7 @@ export default function LifePage() {
         <Hero />
         <Features />
         <WithTheApp />
+        <HowToGet />
         <Faq />
         <BottomCta />
       </main>
@@ -43,13 +43,30 @@ export default function LifePage() {
 const wrap = "mx-auto w-full max-w-[1160px] px-5 sm:px-10";
 const h2 = "font-serif text-[34px] leading-[1.1] font-normal sm:text-[44px]";
 
-function OpenButton() {
+/*
+ * Until web checkout opens (Paddle verification, owner 2026-11-23 and 2026-12-10), an account made on the web
+ * meets a "vournal life is part of vournal Plus" screen that points to the iPhone app. So the way in is:
+ * get Plus in the app, then sign in here. When web checkout opens, bring back a "Get started" button to
+ * https://life.vournal.app/signup and restore the FAQ wording.
+ */
+function StartButton() {
   return (
     <a
-      href={WEB_SIGNUP_URL}
+      href={APP_STORE_URL}
       className="bg-accent-deep text-paper inline-flex h-[52px] items-center justify-center rounded-full px-[26px] text-[15.5px] font-medium transition-colors hover:bg-[#355a40]"
     >
-      Get started <span aria-hidden>&nbsp;→</span>
+      Start your free month in the app
+    </a>
+  );
+}
+
+function SignInButton() {
+  return (
+    <a
+      href={WEB_APP_URL}
+      className="border-hairline bg-card text-ink hover:border-faint inline-flex h-[52px] items-center justify-center rounded-full border-[1.5px] px-[26px] text-[15.5px] font-medium transition-colors"
+    >
+      Sign in to vournal life
     </a>
   );
 }
@@ -70,14 +87,11 @@ function Hero() {
         your phone.
       </p>
       <div className="mt-1.5 flex flex-wrap justify-center gap-3">
-        <OpenButton />
-        <DownloadButton variant="outline" className="h-[52px]" />
+        <StartButton />
+        <SignInButton />
       </div>
-      <p className="text-secondary text-[13.5px]">
-        Part of vournal Plus · works in any modern browser ·{" "}
-        <a href={WEB_APP_URL} className="text-accent-deep font-medium underline-offset-4 hover:underline">
-          Sign in
-        </a>
+      <p className="text-secondary max-w-[560px] text-[13.5px] leading-relaxed">
+        Part of vournal Plus. Get Plus in the vournal iPhone app, then sign in here with the same account. Subscribing on the web opens soon.
       </p>
       <div className="mt-9 w-full max-w-[1160px]">
         <BrowserShot src="/life/dashboard-2026-12.jpg" alt="The vournal life dashboard: today, up next, and your plan, money and life" preload />
@@ -169,13 +183,51 @@ function WithTheApp() {
   );
 }
 
+/* ------------------------------------------------------------ HowToGet ---- */
+
+function HowToGet() {
+  const steps = [
+    { title: "Download vournal on your iPhone", body: "Free on the App Store. Make your account there, or use the same Apple or Google sign-in you'll use on the web." },
+    { title: "Start your free month of Plus", body: "In the app: one month free, then $9.99 a month. You confirm it with Apple and can cancel any time." },
+    { title: "Sign in at life.vournal.app", body: "Same account, on any computer. Your dashboard is ready, with everything you've said in the app." },
+  ];
+  return (
+    <section aria-labelledby="life-get" className={`${wrap} flex flex-col gap-10 py-20 lg:py-24`}>
+      <div className="flex flex-col gap-3">
+        <h2 id="life-get" className={h2}>
+          How to get it,
+          <br />
+          <span className="text-accent italic">in three steps.</span>
+        </h2>
+      </div>
+      <ol className="grid gap-5 md:grid-cols-3">
+        {steps.map((s, i) => (
+          <li key={s.title} className="border-hairline bg-card flex flex-col gap-2.5 rounded-3xl border-[1.5px] p-7">
+            <span className="font-serif text-accent text-[28px] leading-none">{i + 1}</span>
+            <h3 className="font-serif text-2xl font-normal">{s.title}</h3>
+            <p className="text-secondary text-[15px] leading-relaxed">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="text-secondary border-hairline rounded-2xl border-[1.5px] border-dashed px-5 py-4 text-[15px] leading-relaxed">
+        <strong className="text-ink font-semibold">Not on iPhone?</strong> Subscribing on the web opens soon. If you make an account at life.vournal.app now,
+        it will ask for Plus before the dashboard opens, and you can ask to be emailed the day web subscriptions open.
+      </p>
+    </section>
+  );
+}
+
 /* ----------------------------------------------------------------- FAQ ---- */
 
 function Faq() {
   const qs = [
     {
       q: "How do I get vournal life?",
-      a: "Create your account at life.vournal.app, or in the vournal app on your iPhone. vournal life is part of vournal Plus, which you can subscribe to in the app or on the web. Already use the app? Sign in with the same account.",
+      a: "vournal life is part of vournal Plus. For now, you get Plus in the vournal iPhone app, with the first month free, and then sign in at life.vournal.app with the same account. Already have Plus? Just sign in.",
+    },
+    {
+      q: "Can I subscribe on the web?",
+      a: "Not yet: subscribing on the web opens soon. You can already create an account at life.vournal.app, but the dashboard opens once the account has Plus, so you'll see a screen pointing you to the iPhone app, where you can also ask to be emailed when web subscriptions open. Your account and anything you add in the app are kept.",
     },
     {
       q: "Is it the same account as the app?",
@@ -222,8 +274,8 @@ function BottomCta() {
         <span className="text-accent italic">Run it from your desk.</span>
       </h2>
       <div className="flex flex-wrap justify-center gap-3">
-        <OpenButton />
-        <DownloadButton variant="outline" className="h-[52px]" />
+        <StartButton />
+        <SignInButton />
       </div>
     </section>
   );
