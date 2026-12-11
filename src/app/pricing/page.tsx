@@ -7,7 +7,7 @@ import { APP_STORE_URL, CONTACT_EMAIL, WEB_APP_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pricing — vournal",
-  description: "vournal is free. vournal Plus is $9.99 a month, with the first month free.",
+  description: "vournal is free. vournal Plus is $9.99 a month, with the first week free.",
 };
 
 const FREE = ["40 entries a month", "Recordings up to 1.5 minutes", "Journal, to-dos, calendar and insights", "Your life index: people, places, topics"];
@@ -74,7 +74,7 @@ export default function PricingPage() {
                     vournal Plus
                   </h2>
                   <span className="bg-accent-tint text-accent-deep rounded-full px-3 py-1 text-[12.5px] font-medium whitespace-nowrap">
-                    First month free
+                    First week free
                   </span>
                 </div>
                 <p className="text-secondary text-[15px]">
@@ -93,7 +93,7 @@ export default function PricingPage() {
                 href={APP_STORE_URL}
                 className="bg-accent-deep text-paper inline-flex h-[50px] items-center justify-center rounded-full text-[15px] font-medium transition-colors hover:bg-[#355a40]"
               >
-                Start your free month in the app
+                Start your free week in the app
               </a>
             </section>
           </div>
@@ -129,10 +129,10 @@ export default function PricingPage() {
                 </p>
               </div>
               <div>
-                <h3 className="text-ink text-base font-semibold">The free month</h3>
+                <h3 className="text-ink text-base font-semibold">The free week</h3>
                 <p className="text-secondary mt-2">
-                  New subscribers get their first month free. In the app, you confirm the subscription with Apple; nothing is charged during the free
-                  month, and after it Plus is $9.99 a month (Apple shows it in your local currency) until you cancel. Cancel before the free month ends
+                  New subscribers get their first week free. In the app, you confirm the subscription with Apple; nothing is charged during the free
+                  week, and after it Plus is $9.99 a month (Apple shows it in your local currency) until you cancel. Cancel before the free week ends
                   and you won&apos;t be charged.
                 </p>
               </div>

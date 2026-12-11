@@ -25,9 +25,9 @@ export default function RefundsPage() {
         .
       </p>
 
-      <h2 className={h}>The free month</h2>
+      <h2 className={h}>The free week</h2>
       <p className={p}>
-        New subscribers get their first month of Plus free. Nothing is charged during it. Cancel before it ends and you won&apos;t be charged at all.
+        New subscribers get their first week of Plus free. Nothing is charged during it. Cancel before it ends and you won&apos;t be charged at all.
       </p>
 
       <h2 className={h}>Bought on our website (life.vournal.app)</h2>

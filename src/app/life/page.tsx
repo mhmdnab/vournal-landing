@@ -55,7 +55,7 @@ function StartButton() {
       href={APP_STORE_URL}
       className="bg-accent-deep text-paper inline-flex h-[52px] items-center justify-center rounded-full px-[26px] text-[15.5px] font-medium transition-colors hover:bg-[#355a40]"
     >
-      Start your free month in the app
+      Start your free week in the app
     </a>
   );
 }
@@ -188,7 +188,7 @@ function WithTheApp() {
 function HowToGet() {
   const steps = [
     { title: "Download vournal on your iPhone", body: "Free on the App Store. Make your account there, or use the same Apple or Google sign-in you'll use on the web." },
-    { title: "Start your free month of Plus", body: "In the app: one month free, then $9.99 a month. You confirm it with Apple and can cancel any time." },
+    { title: "Start your free week of Plus", body: "In the app: one week free, then $9.99 a month. You confirm it with Apple and can cancel any time." },
     { title: "Sign in at life.vournal.app", body: "Same account, on any computer. Your dashboard is ready, with everything you've said in the app." },
   ];
   return (
@@ -223,7 +223,7 @@ function Faq() {
   const qs = [
     {
       q: "How do I get vournal life?",
-      a: "vournal life is part of vournal Plus. For now, you get Plus in the vournal iPhone app, with the first month free, and then sign in at life.vournal.app with the same account. Already have Plus? Just sign in.",
+      a: "vournal life is part of vournal Plus. For now, you get Plus in the vournal iPhone app, with the first week free, and then sign in at life.vournal.app with the same account. Already have Plus? Just sign in.",
     },
     {
       q: "Can I subscribe on the web?",

@@ -259,7 +259,7 @@ function Pricing() {
           <div className="border-accent bg-card flex flex-col gap-3.5 rounded-[26px] border-2 p-8">
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
               <h3 className="font-serif text-[28px] font-normal">vournal Plus</h3>
-              <span className="bg-accent-tint text-accent-deep rounded-full px-2.5 py-1 text-[12.5px] font-medium whitespace-nowrap">First month free</span>
+              <span className="bg-accent-tint text-accent-deep rounded-full px-2.5 py-1 text-[12.5px] font-medium whitespace-nowrap">First week free</span>
             </div>
             <p className="text-secondary text-[15px]">$9.99 a month</p>
             <p className="text-[15.5px] leading-relaxed">
@@ -297,7 +297,7 @@ function Faq() {
     },
     {
       q: "How much does it cost?",
-      a: "vournal is free. vournal Plus is $9.99 a month, with the first month free for new subscribers: 150 entries a month, recordings up to 5 minutes, AI that acts on what you say, and vournal life on the web. Subscribe in the iPhone app (subscribing on the web opens soon); Plus then works on vournal life too, and you can cancel any time. See Pricing for the details.",
+      a: "vournal is free. vournal Plus is $9.99 a month, with the first week free for new subscribers: 150 entries a month, recordings up to 5 minutes, AI that acts on what you say, and vournal life on the web. Subscribe in the iPhone app (subscribing on the web opens soon); Plus then works on vournal life too, and you can cancel any time. See Pricing for the details.",
     },
     {
       q: "Is there an Android or web version?",
